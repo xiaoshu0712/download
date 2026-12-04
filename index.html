@@ -44,7 +44,7 @@
   .tag i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
 
   .dl{
-    margin-top:34px;display:inline-flex;flex-direction:column;align-items:center;gap:10px
+    margin-top:34px;display:inline-flex;flex-direction:column;align-items:center;gap:10px;max-width:100%
   }
   .download{ display:inline-block; text-decoration:none;
     appearance:none;border:none;cursor:pointer;font-family:inherit;
@@ -55,7 +55,40 @@
   }
   .download:hover{transform:translateY(-2px);box-shadow:0 22px 50px -12px rgba(64,226,190,.8),inset 0 1px 0 rgba(255,255,255,.6)}
   .download:active{transform:translateY(0) scale(.99)}
-  .meta{font-size:12px;color:var(--faint)}
+  .meta{font-size:12px;line-height:1.6;color:var(--faint);max-width:100%}
+
+  /* ===== 配套软件 ===== */
+  .dl-sub{
+    margin-top:26px;display:flex;align-items:center;gap:16px;text-align:left;
+    width:100%;max-width:556px;padding:14px 16px;border-radius:20px;
+    background:var(--glass);border:1px solid var(--line);
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -34px rgba(0,0,0,.9);
+  }
+  .dl-sub-badge{
+    flex:none;font-size:11px;letter-spacing:.6px;color:var(--mint);
+    padding:5px 10px;border-radius:999px;background:rgba(64,226,190,.10);
+    border:1px solid rgba(64,226,190,.26);
+  }
+  .dl-sub-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .dl-sub-info b{font-size:14px;font-weight:500;letter-spacing:.2px}
+  .dl-sub-info span{font-size:12px;line-height:1.5;color:var(--faint)}
+  .download.ghost{
+    flex:none;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:500;
+    color:var(--text);background:rgba(255,255,255,.065);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .download.ghost:hover{
+    transform:translateY(-1px);background:rgba(255,255,255,.11);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px -16px rgba(0,0,0,.9)
+  }
+  .dl-sub-tip{font-size:12px;line-height:1.7;color:var(--faint);max-width:556px;margin-top:12px}
+  @media (max-width:560px){
+    .dl-sub{flex-direction:column;align-items:flex-start;gap:10px}
+    .dl-sub-info{flex:none}
+    .download.ghost{width:100%;text-align:center}
+  }
 
   /* ===== 卡片通用 ===== */
   .glass{
@@ -114,6 +147,16 @@
       <a class="download" id="dlBtn" href="./xiaoshu-audio-setup.exe?v=2.2" download>下载 Windows 版 v2.2</a>
       <span class="meta" id="dlMeta">约 461 KB · 免安装单文件 · 下载后双击即可运行 · 最新版 v2.2</span>
     </div>
+
+    <div class="dl-sub">
+      <span class="dl-sub-badge">配套</span>
+      <div class="dl-sub-info">
+        <b>Voicemeeter Banana</b>
+        <span>官方原版 · 42 MB · 走虚拟声卡这一档必须装</span>
+      </div>
+      <a class="download ghost" id="dlVm" href="https://github.com/xiaoshu0712/download/releases/download/banana-2.1.3/voicemeeter-banana-setup.exe" download>下载 Banana</a>
+    </div>
+    <p class="dl-sub-tip">先装 Banana，装完重启一次电脑；再打开小树音频管理点「走虚拟声卡」，音效才会经过它。</p>
   </section>
 
   <!-- ===== 视图：功能 ===== -->
@@ -187,7 +230,7 @@
 
   <footer>
     <span>小树科技 · 有问题欢迎反馈到作者的邮箱</span>
-    <span>Windows 10 / 11 · 需要 Voicemeeter Banana 才能用音效与虚拟声卡路由</span>
+    <span>Windows 10 / 11 · 「走虚拟声卡」和一键音效需要 Voicemeeter Banana，页面顶部可一并下载</span>
   </footer>
 </main>
 
